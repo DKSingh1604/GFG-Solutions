@@ -13,22 +13,23 @@ class Node {
 
 class Solution {
   public:
-    int findheight(Node* root){
+    int height(Node* root){
+        
         if(!root) return -1;
         
-        int lh = findheight(root -> left);
-        int rh = findheight(root -> right);
+        int leftHeight = height(root -> left);
+        int rightHeight = height(root -> right);
         
-        return 1 + max(lh, rh);
+        return 1 + max(leftHeight, rightHeight);
     }
     int diameter(Node* root) {
-      
-        if(!root) return 0;
-        int maxi = INT_MIN;
-        int leftHeight = findheight(root -> left);
-        int rightHeight = findheight(root -> right);
         
-        int cDia = leftHeight + rightHeight + 2;
+        if(!root) return 0;
+        
+        int lHeight = height(root -> left);
+        int rHeight = height(root -> right);
+        
+        int cDia = lHeight + rHeight + 2;
         
         int lDia = diameter(root -> left);
         int rDia = diameter(root -> right);
